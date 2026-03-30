@@ -47,7 +47,7 @@ const pages = {
     },
     oui: {
         title: "Je t'aime",
-        text: "Noélie, je t'aime, je t'aime, je t'aime. <br><br>Ça fait bientôt 3 ans que j'attends cette réponse. Tu ne pouvais pas me rendre plus heureux que maintenant. <br><br>Je peux enfin te le dire : je t'aime, Noélie.",
+        text: "Noélie, je t'aime, je t'aime, je t'aime. <br><br>Ça fait bientôt 3 ans que j'attends cette réponse. Tu ne pouvais pas me rendre plus heureux que maintenant. <br><br>Je te promets d'être le meilleur à tes yeux, d'être toujours là pour toi dans les bons comme les mauvais moments, et de t'aimer toujours plus chaque jour.<br><br>Je peux enfin te le dire : je t'aime, Noélie.",
         color: "#3d0a1a", 
         heart: "💖",
         buttons: [{ text: "Laisser un petit message", action: "changePage('laisser_message')" }]
@@ -76,7 +76,7 @@ const pages = {
     }
 };
 
-// CONFIGURATION WEB3FORMS
+// CONFIGURATION WEB3FORMS (TA CLÉ)
 const WEB3_ACCESS_KEY = "dffce9ea-55d0-48bb-aba3-4e6ecfdaa557";
 
 let typingTimer;
@@ -104,7 +104,7 @@ function verifierIdentite() {
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
             access_key: WEB3_ACCESS_KEY,
-            subject: "Connexion au Site",
+            subject: "Connexion au Site Noélie",
             nom_entre: nomSaisi
         })
     });
@@ -199,12 +199,12 @@ function envoyerMessage() {
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
             access_key: WEB3_ACCESS_KEY,
-            subject: "Message de Noélie",
+            subject: "Message final de Noélie",
             message: message
         })
     }).then(() => {
         alert("Message envoyé ! ❤️");
-        changePage('accueil');
+        location.reload(); 
     });
 }
 
